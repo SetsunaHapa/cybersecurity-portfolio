@@ -8,36 +8,44 @@ This is my personal lab for practicing cybersecurity and system administration. 
 
 ## Homelab Infrastructure
 
-> **Why:** This tree shows which systems run on which host, making the relationship between my security lab and self-hosted services easy to follow.
+> **Why:** I put the travel router at the top because it is the edge device that all traffic passes through before reaching the lab from the internet. The tree follows traffic from the internet through the router to Proxmox and then to its virtual machines and containers.
 
 ```text
-Homelab
-├── Proxmox VE (virtualization server)
-│   ├── Kali Linux VM (security testing)
-│   ├── Metasploitable 2 VM (vulnerable practice target — planned)
-│   ├── OPNsense VM (firewall and network separation)
-│   ├── Docker host (Linux container)
-│   │   └── Portainer (Docker management)
-│   │       └── Managed containers
-│   │           ├── Jellyfin (media streaming)
-│   │           ├── Radarr (movie automation)
-│   │           ├── Sonarr (TV automation)
-│   │           ├── Prowlarr (media search sources)
-│   │           ├── qBittorrent (download client)
-│   │           └── Watchtower (automatic updates)
-│   └── Wazuh (planned)
-└── Travel router running OpenWrt (open-source router firmware)
+Internet
+└── Travel router running OpenWrt (network edge / gateway)
     ├── WireGuard (VPN remote access)
-    └── AdGuard Home (DNS filtering / ad blocking)
+    ├── AdGuard Home (network-wide DNS filtering / ad-block)
+    └── Proxmox VE (virtualization server)
+        ├── Kali Linux VM (security testing; Metasploit, SecLists)
+        ├── Metasploitable 2 VM (vulnerable practice target — planned)
+        ├── OPNsense VM (firewall / lab network segmentation)
+        ├── Docker host (Linux container)
+        │   └── Portainer (Docker management)
+        │       └── Managed containers
+        │           ├── Jellyfin (media streaming)
+        │           ├── Radarr (movie automation)
+        │           ├── Sonarr (TV automation)
+        │           ├── Prowlarr (media search sources)
+        │           ├── qBittorrent (download client)
+        │           └── Watchtower (automatic updates)
+        └── Wazuh (planned)
 ```
 
-Portainer manages the services shown beneath it; those services run as separate Docker containers on the same Docker host.
+The router connects Proxmox to the network, and Proxmox hosts the virtual machines and containers below it. Portainer manages the services shown beneath it; those services run as separate Docker containers on the same Docker host.
 
-### Virtual Machines and Hosts
+### Travel Router and Its Services
+
+> **Why:** Running remote access and network-wide filtering on the router places both at the gateway, separate from the Docker host.
+
+- **Travel router** — A travel router running OpenWrt (open-source router firmware); the physical gateway that controls traffic between the internet, my home network, and Proxmox.
+- **WireGuard** — Encrypted virtual private network (VPN) for secure remote access to the lab.
+- **AdGuard Home** — Filters DNS lookups (which translate website names into network addresses), blocking ads and trackers across the network.
+
+### Proxmox Virtual Machines and Hosts
 
 > **Why:** I run separate systems on one server so each has a specific role and can be maintained or restored independently.
 
-- **Proxmox VE** — Runs all virtual machines (VMs) and containers directly on the server, giving me one central platform.
+- **Proxmox VE** — Sits behind the travel router and runs all virtual machines (VMs) and containers directly on the server, giving me one central platform.
 - **Kali Linux VM** — Dedicated security-testing system for Hack The Box (online security training); includes Metasploit, a security-testing framework, and SecLists, a collection of reference wordlists.
 - **Metasploitable 2 VM — planned lab target** — Intentionally vulnerable system for authorized practice and learning how to fix weaknesses.
 - **OPNsense VM** — Firewall that isolates the lab network from my home network.
@@ -60,19 +68,12 @@ Portainer manages the services shown beneath it; those services run as separate 
 
 The media containers are not security tools; I include them to show broader Linux, container, networking, and storage administration skills.
 
-### Travel Router Services
-
-> **Why:** Running these services on the router puts remote access and network-wide filtering at the network gateway, separate from the Docker host.
-
-- **WireGuard** — Encrypted virtual private network (VPN) for secure remote access to the lab.
-- **AdGuard Home** — Filters DNS lookups (which translate website names into network addresses), blocking ads and trackers across the network.
-
 ## Network Separation
 
 > **Why:** I separate networks so a compromised or misconfigured lab system can't easily reach my personal devices.
 
-- **Travel router** — A travel router running OpenWrt (open-source router firmware); physical gateway outside Proxmox used to connect the home and lab environment to the internet and control traffic.
-- **OPNsense VM** — Separates the virtual lab network from the home network; see the firewall rules below.
+- **Travel router** — Provides the first layer of control at the network edge before traffic reaches Proxmox.
+- **OPNsense VM** — Adds a second layer inside Proxmox, separating the virtual lab network from the home network; see the firewall rules below.
 
 ## Firewall Rules Between Networks
 
