@@ -11,7 +11,7 @@
 | [1. Professional Pentest Report](pentest-reports/README.md) | How I communicate security findings, business impact, and fixes. Includes a [template and fictional example](pentest-reports/REPORT-TEMPLATE.md). |
 | [2. Homelab Documentation](homelab/README.md) | My personal lab: virtual computers, a separate practice network, and firewall protection. |
 | [3. Writeups That Show Thinking](learning-journal/README.md) | My reasoning during practice exercises, especially what failed and what I learned. |
-| [4. Tools Written & Tools Used](tools/README.md) | My own tools and a growing list of security tools I'm learning, including [Wazuh defensive monitoring](tools/wazuh-defensive-monitoring.md). |
+| [4. Tools Written & Tools Used](tools/README.md) | My own tools and a growing list of security tools I'm learning. |
 | [5. Certifications & Rankings](certifications/README.md) | My completed, current, and planned education and certifications, plus training platform rankings. |
 | [6. Overall Summary Timeline](#learning-timeline) | How my learning progresses from one stage to the next. |
 
@@ -25,7 +25,7 @@
 flowchart TD
     S1["Stage 1: Hack The Box<br/>Beginner to harder challenges"] --> S2["Stage 2: Homelab Build<br/>Isolated personal lab"]
     S2 --> S3["Stage 3: Writeups<br/>Attempts, failures, and findings"]
-    S3 --> S4["Stage 4: Tools and Defense<br/>Original tools and Wazuh"]
+    S3 --> S4["Stage 4: Tools and Defense<br/>Original tools and defense"]
     S4 --> S5["Stage 5: Certifications and Rankings<br/>Google to RISE BSc to Security+"]
 ```
 
@@ -50,9 +50,9 @@ flowchart TD
    - **Related sections:** [Writeups That Show Thinking](learning-journal/README.md) and [Professional Pentest Report](pentest-reports/README.md).
 
 4. **Stage 4 — Building Tools and Learning Defense** · *[Date]*
-   - Began writing tools to organize my work and studying defensive monitoring, starting with Wazuh, a platform that collects and analyzes security events.
+   - Began writing tools to organize my work and studying defensive monitoring, with a plan to deploy security monitoring in a later phase.
    - **Why:** Automating repetitive notes saves time, and my documented exercises gave me known activity to compare against the evidence a defender sees.
-   - **What this proves:** I can build useful tools and connect suspicious activity to detection and fixes.
+   - **What this proves:** I can build useful tools and apply an offensive learning background to defensive security.
    - **Related section:** [Tools Written & Tools Used](tools/README.md).
 
 5. **Stage 5 — Certifications and Rankings** · *[Date]*

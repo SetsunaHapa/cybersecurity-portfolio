@@ -25,7 +25,7 @@ Homelab
 │   │           ├── Prowlarr (media search sources)
 │   │           ├── qBittorrent (download client)
 │   │           └── Watchtower (automatic updates)
-│   └── Wazuh (security monitoring — planned)
+│   └── Wazuh (planned)
 └── Travel router running OpenWrt (open-source router firmware)
     ├── WireGuard (VPN remote access)
     └── AdGuard Home (DNS filtering / ad blocking)
@@ -42,7 +42,7 @@ Portainer manages the services shown beneath it; those services run as separate 
 - **Metasploitable 2 VM — planned lab target** — Intentionally vulnerable system for authorized practice and learning how to fix weaknesses.
 - **OPNsense VM** — Firewall that isolates the lab network from my home network.
 - **Docker host** — Linux container running Docker, which packages each application into its own lightweight container.
-- **[Wazuh](../tools/README.md#defensive-tools) — planned** — Security monitoring platform (SIEM) for collecting system activity and turning suspicious activity into alerts.
+- **Wazuh (planned)** — See the [tools catalog](../tools/README.md#defensive-tools).
 
 ### Docker Containers Managed with Portainer
 

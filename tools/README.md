@@ -1,6 +1,6 @@
 # 4. Tools Written & Tools Used
 
-This section shows the tools I write and the existing security tools I'm learning. It marks the shift from offensive practice to understanding what that activity looks like to a defender, starting with Wazuh, a platform that collects and analyzes security events.
+This section shows the tools I write and the existing security tools I'm learning. It marks the shift from offensive practice to understanding what that activity looks like to a defender, with a plan to add defensive monitoring in a later phase.
 
 **Why:** Writing my own tools helps me solve repetitive problems in a way I understand, while learning established tools prepares me to work in the environments security teams already use.
 
@@ -34,7 +34,7 @@ python3 tools/nmap-to-notes.py scan.xml --redact -o notes.md
 
 > **Why:** These ideas would help me spot detection gaps and verify fixes, extending my automation from documentation into defensive work.
 
-- Summarize sanitized Wazuh alerts by rule and severity to support defensive investigations.
+- Summarize sanitized security alerts by type and severity to support defensive investigations.
 - Compare two sanitized scan summaries to show which services changed after remediation.
 - Check draft writeups for common patterns that may indicate accidentally included sensitive information.
 
@@ -52,9 +52,9 @@ python3 tools/nmap-to-notes.py scan.xml --redact -o notes.md
 
 | Tool | Category | Familiarity | Why I chose it or plan to learn it |
 | --- | --- | --- | --- |
-| [Wazuh](wazuh-defensive-monitoring.md) | SIEM (also supports XDR) | Learning how Wazuh collects and analyzes events, and how offensive lab activity maps to defender alerts. See the [detailed writeup](wazuh-defensive-monitoring.md). | I chose Wazuh as my first SIEM because it is free and open source, runs on my own lab, and combines log analysis with monitoring of individual computers. That lets me learn several defensive skills in one platform. |
+| Wazuh | SIEM | **Planned** | I plan to deploy Wazuh in a later phase to learn how to collect and analyze security events. |
 | [Add a SOAR tool] | SOAR | Not yet added. | I plan to learn SOAR after SIEM because automating a response makes more sense once I understand how alerts are generated. |
-| [Add a dedicated EDR/XDR tool] | EDR/XDR | Not yet added. My current XDR learning is through Wazuh, listed above. | I want to compare a dedicated endpoint tool with Wazuh to understand how different products detect threats on computers. |
+| [Add a dedicated EDR/XDR tool] | EDR/XDR | Not yet added. | I want to learn how dedicated endpoint tools detect threats on individual computers. |
 
 ### Offensive and Assessment Tools
 
