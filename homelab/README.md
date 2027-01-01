@@ -6,70 +6,67 @@ This is my personal lab for practicing cybersecurity and system administration. 
 
 **Learning Timeline:** [Stage 2 — Homelab Build](../README.md#learning-timeline).
 
-## Homelab Inventory
+## Homelab Infrastructure
 
-### Infrastructure & Virtualization
-
-| Group | Tool | Why / utility |
-| --- | --- | --- |
-| Infrastructure & Virtualization | Proxmox VE | Virtualization platform installed directly on the server; runs all virtual machines and containers from one central platform. |
-| Infrastructure & Virtualization | Kali Linux VM | Dedicated security-testing virtual machine for Hack The Box (online security training) and authorized offensive practice. |
-| Infrastructure & Virtualization | GL.iNet router | Connects my networks to the internet and controls traffic between them. |
-| Infrastructure & Virtualization | Network segmentation / firewall | Blocks traffic from the vulnerable lab network to my home and everyday systems, protecting personal devices. |
-
-### Security & Defense
-
-| Group | Tool | Why / utility |
-| --- | --- | --- |
-| Security & Defense | [Wazuh](../tools/README.md#defensive-tools) — **planned / deploying** | Security monitoring platform (SIEM) that collects system activity and turns suspicious lab activity into alerts. |
-
-### Networking & Access
-
-| Group | Tool | Why / utility |
-| --- | --- | --- |
-| Networking & Access | WireGuard | Encrypted virtual private network (VPN) for secure remote access to the lab. |
-| Networking & Access | AdGuard Home | Filters DNS lookups (which translate website names into network addresses), blocking ads and trackers across the network. |
-
-### Media & Automation
-
-> **Why:** These are media tools, not security tools; running them gives me system-administration practice with Docker (application containers), Linux, and network storage. They run in Docker on a Linux container on Proxmox and use a separate network-attached storage (NAS) device to keep media off the server's own storage.
-
-| Group | Tool | Why / utility |
-| --- | --- | --- |
-| Media & Automation | Jellyfin | Streams my media library to other devices without relying on a cloud service. |
-| Media & Automation | Radarr | Organizes and manages my movie library automatically. |
-| Media & Automation | Sonarr | Tracks and manages my TV series automatically. |
-| Media & Automation | Prowlarr | Manages searchable media sources and connects them to Radarr and Sonarr. |
-| Media & Automation | qBittorrent | Downloads media for the library. |
-| Media & Automation | Portainer | Provides a web interface that makes managing Docker containers easier. |
-
-### Maintenance
-
-| Group | Tool | Why / utility |
-| --- | --- | --- |
-| Maintenance | Watchtower | Automatically updates Docker containers to keep services patched. |
-
-## Architecture
-
-> **Why:** The diagram shows how the practice network is separated from personal devices; internal network details are omitted for privacy.
+> **Why:** This tree shows which systems run on which host, making the relationship between my security lab and self-hosted services easy to follow.
 
 ```text
-                        Internet
-                           |
-                      GL.iNet Router
-                     /             \
-                    /               \
-       Home Network                  Proxmox Host
-    (personal devices)             /              \
-                                 /                 \
-                   Media & Automation         Isolated Lab Network
-                    (Docker, NAS storage)    (separated by firewall)
-                                                   /          \
-                                                  /            \
-                                           Kali Linux VM    Lab Targets
-
-    Wazuh monitoring (planned / deploying): collect activity from lab systems
+Homelab
+└── Proxmox VE (virtualization server)
+    ├── Kali Linux VM (security testing)
+    ├── Metasploitable 2 VM (vulnerable practice target — planned)
+    ├── OPNsense VM (firewall and network separation)
+    ├── Docker host (Linux container)
+    │   └── Portainer (Docker management)
+    │       └── Managed containers
+    │           ├── Jellyfin (media streaming)
+    │           ├── Radarr (movie automation)
+    │           ├── Sonarr (TV automation)
+    │           ├── Prowlarr (media search sources)
+    │           ├── qBittorrent (download client)
+    │           ├── AdGuard Home (DNS filtering)
+    │           ├── WireGuard (remote access)
+    │           └── Watchtower (automatic updates)
+    └── Wazuh (security monitoring — planned)
 ```
+
+Portainer manages the services shown beneath it; those services run as separate Docker containers on the same Docker host.
+
+### Virtual Machines and Hosts
+
+> **Why:** I run separate systems on one server so each has a specific role and can be maintained or restored independently.
+
+- **Proxmox VE** — Runs all virtual machines (VMs) and containers directly on the server, giving me one central platform.
+- **Kali Linux VM** — Dedicated security-testing system for Hack The Box (online security training); includes Metasploit, a security-testing framework, and SecLists, a collection of reference wordlists.
+- **Metasploitable 2 VM — planned lab target** — Intentionally vulnerable system for authorized practice and learning how to fix weaknesses.
+- **OPNsense VM** — Firewall that isolates the lab network from my home network.
+- **Docker host** — Linux container running Docker, which packages each application into its own lightweight container.
+- **[Wazuh](../tools/README.md#defensive-tools) — planned** — Security monitoring platform (SIEM) for collecting system activity and turning suspicious activity into alerts.
+
+### Docker Containers Managed with Portainer
+
+> **Why:** I use one web interface to manage several connected services, which gives me system-administration practice. The media containers store data on a separate network-attached storage (NAS) device to keep media off the server's own storage.
+
+| Container | Why / utility |
+| --- | --- |
+| Portainer | Web interface for managing the Docker containers from one place. |
+| Jellyfin — media | Streams my media library without relying on a cloud service. |
+| Radarr — media | Organizes and automates my movie library. |
+| Sonarr — media | Tracks and automates my TV series library. |
+| Prowlarr — media | Manages searchable media sources and supplies them to Radarr and Sonarr. |
+| qBittorrent — media | Downloads media for the library. |
+| AdGuard Home — networking | Filters DNS lookups (which translate website names into network addresses), blocking ads and trackers across the network. |
+| WireGuard — networking | Encrypted virtual private network (VPN) for secure remote access to the lab. |
+| Watchtower — maintenance | Automatically updates Docker containers to keep services patched. |
+
+The media containers are not security tools; I include them to show broader Linux, container, networking, and storage administration skills.
+
+## Network Separation
+
+> **Why:** I separate networks so a compromised or misconfigured lab system can't easily reach my personal devices.
+
+- **GL.iNet router** — Physical gateway outside Proxmox that connects the home and lab environment to the internet and controls traffic.
+- **OPNsense VM** — Separates the virtual lab network from the home network; see the firewall rules below.
 
 ## Firewall Rules Between Networks
 
