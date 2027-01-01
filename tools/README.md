@@ -72,6 +72,14 @@ python3 tools/nmap-to-notes.py scan.xml --redact -o notes.md
 | Proxmox VE | Virtualization (running multiple virtual computers on one machine) | Developing. Building and maintaining virtual machines, separate virtual networks, and firewall rules for my homelab. | I chose Proxmox because it's open source and lets me isolate and restore lab systems without dedicated hardware for each one. |
 | Python | Scripting and automation | Developing. Writing small utilities to organize and review assessment data, such as [nmap-to-notes.py](nmap-to-notes.py). | I chose Python because it's readable and its built-in libraries handle common tasks such as parsing files, making my tools easy for others to run. |
 
+### AI Literacy
+
+> **Why:** Using AI effectively in security work requires checking its output, because an answer can sound convincing and still be wrong.
+
+| Tool | Category | Familiarity | Why I chose it |
+| --- | --- | --- | --- |
+| Grok | AI Literacy (AI assistant) | Developing. Using Grok for research, learning, scripting and tool help, homelab management, and automating repetitive tasks, while verifying its output. | I use Grok across my security workflow to learn faster and reduce repetitive work, and I treat its answers as suggestions to verify rather than trust blindly. |
+
 ### Updating the Catalog
 
 > **Why:** Updating familiarity over time keeps the catalog honest and links each tool to evidence of how I used it.
