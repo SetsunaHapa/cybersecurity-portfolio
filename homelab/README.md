@@ -87,6 +87,50 @@ The media containers are not security tools; I include them to show broader Linu
 | Monitoring | Allow only the traffic required to send security data. |
 | Internet access | Allow updates and authorized training platforms without access to the home network. |
 
+## Personal Security Posture
+
+This section describes how I protect my own network and devices. It uses virtual local area networks (VLANs), which divide one physical network into separate logical networks.
+
+**Overall rationale:** My phone routinely connects to open or public Wi-Fi and to work Wi-Fi networks. Because it regularly joins networks I don't fully control, it must never bridge into or expose my home network. I keep the home segment as locked down as possible.
+
+### Home Network Layout
+
+```text
+Internet
+└── Travel router running OpenWrt
+    └── Network switch
+        ├── Proxmox host (virtual machines and containers)
+        ├── Desktop (dedicated, most protected network segment)
+        └── NAS (network-attached storage)
+```
+
+> **Why:** A single router and switch connect my main devices while still letting me apply different access rules to each part of the network.
+
+### Current Protection and Desktop Security
+
+| Measure | Status | Why |
+| --- | --- | --- |
+| Dedicated VLAN for my desktop, the most protected device on the network | In place | The desktop is my primary workstation and has the most sensitive access, so I isolate it from other devices while still allowing the connections it needs. |
+| Norton antivirus on the desktop | Current | Provides protection on the device itself if a threat gets past network isolation. |
+| Migration to Bitdefender for endpoint detection and response (EDR), software that detects suspicious activity on a computer and helps investigate and contain it | Planned | Adds stronger detection and response capabilities to the device that needs the most protection. |
+
+### Planned Network Improvements
+
+| Improvement | Why |
+| --- | --- |
+| Managed switch with per-port VLANs | Lets me assign physical switch connections to separate network segments, extending isolation to more wired devices. |
+| Wireless access point with guest Wi-Fi on its own isolated network segment | Keeps untrusted guest and wireless traffic off the secured home network. |
+
+### Network Segmentation Goals
+
+| Segment | Intended access |
+| --- | --- |
+| Desktop | Isolated, with only the access it needs. |
+| Internet of Things (IoT), including Home Assistant smart-home automation — planned | Its own separate network segment. |
+| Guest Wi-Fi — planned | Fully isolated from the home network. |
+
+> **Why:** I limit the blast radius, meaning the number of systems affected if one device is compromised. If a smart-home device or a visitor's device is compromised, it shouldn't be able to reach my trusted systems.
+
 ## Operating Practices
 
 > **Why:** These habits make experiments repeatable and limit damage if something goes wrong.
