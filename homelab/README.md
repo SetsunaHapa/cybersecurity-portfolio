@@ -84,6 +84,27 @@ Firewall rules separate the isolated lab segment from the home network. The inte
 
 These boundaries are reviewed by checking that permitted connections work and that prohibited connections are blocked. Publishing detailed firewall rules would reveal unnecessary information about the environment, so only the design principles are documented here.
 
+## Self-Hosted Media & Automation Stack
+
+> **Why:** These are media-automation tools, not security tools. I include them because running them demonstrates broader system-administration skills that also support my security lab.
+
+The following services run in Docker, which packages applications into isolated containers, on a Linux container hosted by my Proxmox server. Their storage is on a separate network-attached storage (NAS) device mounted into the container. I keep storage separate so media and service data don't have to share the Proxmox host's own storage.
+
+| Service | Purpose |
+| --- | --- |
+| Jellyfin | Streams my media library to other devices. |
+| Radarr | Automates management of my movie library. |
+| Sonarr | Automates management of my TV series library. |
+| Prowlarr | Manages indexers, the searchable sources used to find media. |
+| qBittorrent | Downloads files for the media library. |
+| Portainer | Provides a web interface for managing the Docker containers. |
+
+Operating this stack gives me hands-on experience with:
+- **Docker containerization and service orchestration:** Running several related applications separately while connecting them into one workflow.
+- **Linux administration:** Maintaining the container host and troubleshooting services.
+- **Networking and reverse proxies:** Connecting services and directing web traffic to the appropriate application through a reverse proxy.
+- **Networked storage:** Making a NAS available to containerized services and keeping it accessible.
+
 ## Operating Practices
 
 > **Why:** I follow these practices to keep experiments repeatable and to limit the damage if a lab system is compromised.
