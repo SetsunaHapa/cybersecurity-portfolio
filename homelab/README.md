@@ -105,6 +105,16 @@ Operating this stack gives me hands-on experience with:
 - **Networking and reverse proxies:** Connecting services and directing web traffic to the appropriate application through a reverse proxy.
 - **Networked storage:** Making a NAS available to containerized services and keeping it accessible.
 
+## Self-Hosted Maintenance and Network Services
+
+> **Why:** I also run services that keep the homelab updated and protect network access. They connect day-to-day system administration with the security practices used in my lab.
+
+| Service | Purpose | Why I run it |
+| --- | --- | --- |
+| Watchtower | Automatically updates Docker containers. | I use it to keep services patched automatically, which demonstrates attention to update and patch maintenance and to managing containers throughout their lifecycle. |
+| AdGuard Home | Filters Domain Name System (DNS) requests, which translate website names into network addresses, to block ads and trackers across the network. | I chose network-wide filtering to apply these protections to many devices from one place, demonstrating DNS administration and network hardening skills. |
+| WireGuard | Provides a virtual private network (VPN) for secure remote access to the lab. | I use an encrypted connection so remote access doesn't require exposing the lab directly, demonstrating VPN setup and secure remote-access skills. |
+
 ## Operating Practices
 
 > **Why:** I follow these practices to keep experiments repeatable and to limit the damage if a lab system is compromised.
