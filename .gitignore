@@ -1,0 +1,66 @@
+# VPN profiles, certificates, and private keys
+*.ovpn
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+
+# Flags and captured data
+flags/
+flags*
+*flag*.txt
+flag.*
+user.txt
+root.txt
+*.flag
+loot/
+dumps/
+pcap/
+*.pcap
+*.pcapng
+
+# Credentials and environment secrets
+creds/
+creds*
+credentials/
+credentials*
+*credentials*
+secrets/
+secrets*
+.env
+.env.*
+*.env
+.netrc
+
+# Raw scan results and local scratch work
+scans/
+*.nmap
+*.gnmap
+*.xml
+private/
+local/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
