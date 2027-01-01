@@ -12,22 +12,23 @@ This is my personal lab for practicing cybersecurity and system administration. 
 
 ```text
 Homelab
-└── Proxmox VE (virtualization server)
-    ├── Kali Linux VM (security testing)
-    ├── Metasploitable 2 VM (vulnerable practice target — planned)
-    ├── OPNsense VM (firewall and network separation)
-    ├── Docker host (Linux container)
-    │   └── Portainer (Docker management)
-    │       └── Managed containers
-    │           ├── Jellyfin (media streaming)
-    │           ├── Radarr (movie automation)
-    │           ├── Sonarr (TV automation)
-    │           ├── Prowlarr (media search sources)
-    │           ├── qBittorrent (download client)
-    │           ├── AdGuard Home (DNS filtering)
-    │           ├── WireGuard (remote access)
-    │           └── Watchtower (automatic updates)
-    └── Wazuh (security monitoring — planned)
+├── Proxmox VE (virtualization server)
+│   ├── Kali Linux VM (security testing)
+│   ├── Metasploitable 2 VM (vulnerable practice target — planned)
+│   ├── OPNsense VM (firewall and network separation)
+│   ├── Docker host (Linux container)
+│   │   └── Portainer (Docker management)
+│   │       └── Managed containers
+│   │           ├── Jellyfin (media streaming)
+│   │           ├── Radarr (movie automation)
+│   │           ├── Sonarr (TV automation)
+│   │           ├── Prowlarr (media search sources)
+│   │           ├── qBittorrent (download client)
+│   │           └── Watchtower (automatic updates)
+│   └── Wazuh (security monitoring — planned)
+└── Travel router running OpenWrt (open-source router firmware)
+    ├── WireGuard (VPN remote access)
+    └── AdGuard Home (DNS filtering / ad blocking)
 ```
 
 Portainer manages the services shown beneath it; those services run as separate Docker containers on the same Docker host.
@@ -55,17 +56,22 @@ Portainer manages the services shown beneath it; those services run as separate 
 | Sonarr — media | Tracks and automates my TV series library. |
 | Prowlarr — media | Manages searchable media sources and supplies them to Radarr and Sonarr. |
 | qBittorrent — media | Downloads media for the library. |
-| AdGuard Home — networking | Filters DNS lookups (which translate website names into network addresses), blocking ads and trackers across the network. |
-| WireGuard — networking | Encrypted virtual private network (VPN) for secure remote access to the lab. |
 | Watchtower — maintenance | Automatically updates Docker containers to keep services patched. |
 
 The media containers are not security tools; I include them to show broader Linux, container, networking, and storage administration skills.
+
+### Travel Router Services
+
+> **Why:** Running these services on the router puts remote access and network-wide filtering at the network gateway, separate from the Docker host.
+
+- **WireGuard** — Encrypted virtual private network (VPN) for secure remote access to the lab.
+- **AdGuard Home** — Filters DNS lookups (which translate website names into network addresses), blocking ads and trackers across the network.
 
 ## Network Separation
 
 > **Why:** I separate networks so a compromised or misconfigured lab system can't easily reach my personal devices.
 
-- **GL.iNet router** — Physical gateway outside Proxmox that connects the home and lab environment to the internet and controls traffic.
+- **Travel router** — A travel router running OpenWrt (open-source router firmware); physical gateway outside Proxmox used to connect the home and lab environment to the internet and control traffic.
 - **OPNsense VM** — Separates the virtual lab network from the home network; see the firewall rules below.
 
 ## Firewall Rules Between Networks
