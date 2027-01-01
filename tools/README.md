@@ -30,6 +30,7 @@ This catalog grows as I learn new tools. I'll add each new tool with its purpose
 
 | Tool | Category | Familiarity, purpose, and growth |
 | --- | --- | --- |
+| OPNsense | Firewall and network segmentation (a firewall filters network traffic; segmentation splits a network into separate, walled-off zones) | **Developing.** I run OPNsense (free, open-source firewall software) on Proxmox to split my home network into separate zones — lab, everyday desktop, smart-home devices, and remote access — so a break-in in one zone can't spread to the others. I built it to contain my dedicated security-testing machine, which taught me how defenders stop an attacker from moving sideways between systems. I'm now adding live intrusion blocking (software that detects and stops attack traffic), outbound traffic rules, and sending its logs to a central monitoring platform — the same controls used in real security operations. |
 | Wazuh | SIEM (security information and event management: collects activity records and alerts on suspicious behavior) | **Planned.** My study so far focuses on finding weaknesses; Wazuh will teach me how defenders detect suspicious activity from one central view. |
 
 ### Offensive and Assessment Tools
