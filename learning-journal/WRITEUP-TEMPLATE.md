@@ -1,100 +1,73 @@
-# [Box Name] — [Platform]
+# [Challenge Name] — [Platform]
 
-> This template captures my reasoning during offensive practice and connects each exercise to the defensive perspective.
->
-> **Why:** I follow the order of a typical assessment, then look back at the same activity as a defender. Keep one writeup per challenge machine ("box"), and never include flags (hidden challenge answers) or sensitive information.
+This writeup explains how I worked through one security practice challenge.
 
-## Box Name & Platform
+**Why:** Recording my reasoning helps me improve my approach and explain the underlying weakness. See the [glossary](../GLOSSARY.md) for unfamiliar terms.
 
-> **Why:** This identifies the exercise and confirms that publishing the writeup is allowed.
+## Overview
 
 | Field | Details |
 | --- | --- |
-| Box name | [Name] |
-| Platform | [Hack The Box / TryHackMe / Personal lab] — training platforms for hands-on cybersecurity practice |
-| Publication eligibility | [Confirm the Hack The Box machine is retired, meaning no longer in active rotation, or check the applicable publication rules] |
-| Operating system | [Linux / Windows] |
-| Difficulty | [Difficulty] |
-| Date completed | [Date] |
-| Time spent | [Approximate time] |
+| Challenge and platform | [Challenge] / [Hack The Box, TryHackMe, or personal lab] |
+| Permission to publish | [For Hack The Box, confirm the challenge is retired, meaning no longer active; otherwise check the platform's rules] |
+| Operating system and difficulty | [Linux / Windows] / [Difficulty] |
+| Date and time spent | [Date] / [Time] |
 
-### Summary
-
-[In a few sentences, describe the main challenge and the most important lesson.]
+[Summarize the main challenge and the most important lesson. **Why I chose this challenge:** What skill did I want to develop?]
 
 ## Attempts and Failures
 
-> **Why:** I put failures near the top because they show how I tested assumptions and adapted, which a list of successful steps alone wouldn't show.
-
-> Focus on what you tried and what failed. Include unsuccessful approaches as well as the successful path.
+**Why:** Failed attempts show how evidence changed my decisions.
 
 | Order | What I tried | Why I tried it | Result | What I changed afterward |
 | --- | --- | --- | --- | --- |
-| 1 | [Approach] | [Hypothesis or evidence] | [What happened; note if it failed] | [How the result changed my next step] |
-| 2 | [Approach] | [Hypothesis or evidence] | [What happened; note if it failed] | [How the result changed my next step] |
+| 1 | [Approach] | [What I expected] | [What happened] | [How this changed my next step] |
+| 2 | [Approach] | [What I expected] | [What happened] | [How this changed my next step] |
 
-## Recon: Initial Discovery
+## Reconnaissance: Initial Discovery
 
-> **Why:** I start with an initial overview to learn what the target exposes before spending time on detailed investigation.
+**Why:** An initial overview helps me choose what to investigate instead of guessing.
 
-- **Objective:** [What I wanted to learn about the target.]
-- **What I did:** [Describe authorized discovery and the information gathered.]
-- **Observations:** [Summarize relevant services or exposed functionality.]
-- **Initial hypotheses:** [What I thought might be worth investigating, and why.]
+- **Goal and method:** [What I wanted to learn, what I did, and why that method fit.]
+- **Observations:** [What the system exposed to the network.]
+- **Next step:** [What I investigated next and why.]
 
 ## Enumeration: Detailed Investigation
 
-> **Why:** I examine selected services in more detail so that my next steps are based on evidence rather than guesses.
+**Why:** Detailed information about services, accounts, and settings helps me find the actual weakness.
 
-- **Where I looked:** [Services, applications, or configurations examined.]
-- **What I found:** [Relevant details, with sensitive information redacted.]
-- **Dead ends:** [Paths that did not lead anywhere useful and why I stopped pursuing them.]
-- **Decision:** [Which lead I followed and the evidence behind that choice.]
+- **What I examined:** [Services or settings, and why I chose them.]
+- **What I found:** [Relevant details, with sensitive information removed.]
+- **Dead ends:** [What failed and why I stopped pursuing it.]
 
 ## Foothold: Initial Access
 
-> **Why:** Understanding the first access point helps me explain the root cause and recommend a fix.
+**Why:** Explaining the first successful access shows how an attacker could enter and how an owner could prevent it.
 
-- **Underlying weakness:** [Explain the root cause.]
-- **Approach:** [Describe how I tested my hypothesis and gained initial access at an appropriate level of detail.]
-- **Failed attempts:** [What did not work and what I learned from it.]
-- **Result:** [Describe the level of access obtained. Do not include flags.]
+- **Cause:** [The underlying weakness.]
+- **Approach:** [What I did, why I chose it, and which earlier attempts failed.]
+- **Result:** [Access gained. Never include flags, the hidden answers proving a challenge was solved.]
 
 ## Privilege Escalation: Gaining Higher-Level Access
 
-> **Why:** I check what additional access was possible because the potential damage depends on how far an attacker could go.
+**Why:** Checking for additional control shows how much damage an attacker could cause.
 
-- **What I reviewed:** [Local configuration, permissions, or software.]
-- **Underlying weakness:** [Explain why additional privileges were available.]
-- **What worked and what did not:** [Describe the outcome of each approach.]
-- **Result:** [Final level of access, with proof recorded as [REDACTED].]
+- **What I reviewed:** [Settings, permissions, or software, and why.]
+- **Cause and attempts:** [Why further access was possible, and what worked or failed.]
+- **Result:** [Final access. Record any proof as [REDACTED].]
 
 ## Defender's Perspective
 
-> **Why:** I include this section to connect offensive practice with the logs, alerts, and fixes a defender would use.
+**Why:** The same findings should help an organization prevent future incidents.
 
-| Activity | What a defender could observe | Detection or prevention |
+| Activity | What a defender could observe | Recommended fix and why |
 | --- | --- | --- |
-| [Activity] | [Expected logs, alerts, or telemetry] | [Recommended control or remediation] |
+| [Activity] | [Activity records or alerts] | [Fix and the problem it solves] |
 
-## Lessons Learned and Failed Approaches
+## Lessons Learned
 
-> **Why:** I record lessons separately so I can review them before the next exercise without rereading the whole writeup.
+**Why:** Reviewing lessons before the next challenge helps me build on previous work.
 
-### What Failed
-
-- [Unsuccessful attempt] — [Why it failed and how I recognized that.]
-- [Incorrect assumption] — [What evidence corrected it.]
-
-### What Worked
-
-- [Successful approach] — [Why it worked.]
-
-### Takeaways
-
-- [Something I will do differently next time.]
-- [A skill or concept I want to study further.]
-
-### Help and References
-
-- [Hints or resources used, with links. Do not link to content that exposes flags.]
+- **What I now understand:** [New skill or understanding.]
+- **What I'll change:** [How I'll apply this lesson next time.]
+- **Sources:** [Hints and references, credited without exposing challenge answers.]

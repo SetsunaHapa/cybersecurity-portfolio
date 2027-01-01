@@ -1,6 +1,8 @@
 # Robert's Cybersecurity Portfolio
 
-**I'm Robert, an aspiring penetration tester and security operations center (SOC) analyst, and this portfolio shows how I'm learning to find security weaknesses and then detect them from a defender's point of view.**
+**I'm Robert, and I'm preparing for a career in cybersecurity.** This portfolio shows how I'm learning to find weaknesses in computer systems and then protect those systems.
+
+> **Unfamiliar term?** See the **[plain-language glossary](GLOSSARY.md)**.
 
 ![Focus: Offense to Defense](https://img.shields.io/badge/Focus-Offense%20to%20Defense-blue) ![Google Cybersecurity Certificate](https://img.shields.io/badge/Google%20Cybersecurity-Certificate%20Completed-green) ![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)
 
@@ -8,103 +10,86 @@
 
 | Section | What you'll find |
 | --- | --- |
-| [1. Professional Pentest Report](pentest-reports/README.md) | How I communicate security findings, business impact, and fixes. Includes a [template and fictional example](pentest-reports/REPORT-TEMPLATE.md). |
-| [2. Homelab Documentation](homelab/README.md) | My personal lab: virtual computers, a separate practice network, and firewall protection. |
-| [3. Writeups That Show Thinking](learning-journal/README.md) | My reasoning during practice exercises, especially what failed and what I learned. |
-| [4. Tools Written & Tools Used](tools/README.md) | My own tools and a growing list of security tools I'm learning. |
-| [5. Certifications & Rankings](certifications/README.md) | My completed, current, and planned education and certifications, plus training platform rankings. |
-| [6. Overall Summary Timeline](#learning-timeline) | How my learning progresses from one stage to the next. |
+| [1. Professional Pentest Report](pentest-reports/README.md) | How I report security test results, business impact, and fixes. Includes a [template and fictional example](pentest-reports/REPORT-TEMPLATE.md). |
+| [2. Homelab Documentation](homelab/README.md) | How I build and protect my personal practice environment, including [my own devices](homelab/README.md#personal-security-posture). |
+| [3. Writeups That Show Thinking](learning-journal/README.md) | How I learn from practice challenges, especially failed attempts. |
+| [4. Tools Written & Tools Used](tools/README.md) | My own tools and the security tools I'm learning. |
+| [5. Certifications & Rankings](certifications/README.md) | Education, certifications, and training progress. |
+| [6. Overall Summary Timeline](#learning-timeline) | How my skills build over time. |
 
 ## 6. Overall Summary Timeline
 
 <a id="learning-timeline"></a>
 
-**Why offense, then defense:** I chose to start with penetration testing (authorized testing that looks for security weaknesses) because understanding how systems are compromised helps me understand what defenders need to watch for.
+Each stage started with a limitation I noticed in the previous one.
+
+**Why offense, then defense:** I began with penetration testing (authorized testing to find weaknesses) to understand how attacks happen. That knowledge now guides how I prevent and detect them.
 
 ```mermaid
 flowchart TD
-    S1["Stage 1: Hack The Box<br/>Beginner to harder challenges"] --> S2["Stage 2: Homelab Build<br/>Isolated personal lab"]
-    S2 --> S3["Stage 3: Writeups<br/>Attempts, failures, and findings"]
-    S3 --> S4["Stage 4: Tools and Defense<br/>Original tools and defense"]
-    S4 --> S5["Stage 5: Certifications and Rankings<br/>Google to RISE BSc to Security+"]
+    S1["Stage 1: Hack The Box<br/>Beginner to harder challenges"] --> S2["Stage 2: Building My Lab<br/>Separate practice environment"]
+    S2 --> S3["Stage 3: Writeups<br/>Learning from failures"]
+    S3 --> S4["Stage 4: Tools and Defense<br/>Automation and protection"]
+    S4 --> S5["Stage 5: Certifications and Rankings<br/>Google to RISE degree to Security+"]
 ```
 
-<!-- TODO: Replace [Date] placeholders with actual dates or date ranges. Add new stages as your learning continues. -->
+<!-- TODO: Replace [Date] placeholders with actual dates or date ranges. -->
 
 1. **Stage 1 — Hack The Box: From Beginner to Harder Challenges** · *[Date]*
-   - Started with Starting Point, the beginner series on Hack The Box (HTB), an online platform for legal hacking practice, and am progressing toward harder challenges, known as "boxes."
-   - **Why:** I wanted guided challenges first so I could learn a repeatable approach before attempting less structured problems.
-   - **What this proves:** I can approach a security assessment systematically.
+   - Started with Starting Point, the beginner series on Hack The Box (HTB), an online platform for legal security practice.
+   - **Why and growth:** I chose guided challenges because I didn't yet have a consistent way to assess a system. I'm progressing to harder challenges to investigate weaknesses more independently.
    - **Related section:** [Professional Pentest Report](pentest-reports/README.md).
 
 2. **Stage 2 — Building My Homelab** · *[Date]*
-   - Built a personal lab on Proxmox (software for running multiple virtual computers on one machine), with a Kali Linux security workstation on a separate network.
-   - **Why:** Training platforms provide ready-made challenges, but I also wanted an environment I could configure, break, and restore myself.
-   - **What this proves:** I can build, isolate, and maintain infrastructure for security work.
+   - Built a personal lab on Proxmox, software that runs multiple virtual computers on one machine.
+   - **Why and growth:** Training platforms limited what I could change. Building my own lab taught me to configure and separate systems safely.
    - **Related section:** [Homelab Documentation](homelab/README.md).
 
 3. **Stage 3 — Documenting My Reasoning** · *[Date]*
-   - Documented what I tried, what failed, what worked, and what I learned from each exercise.
-   - **Why:** Reaching a solution wasn't enough; writing about my mistakes helps me repeat a sound process and explain it to others.
-   - **What this proves:** I can explain technical decisions and learn from mistakes.
+   - Record what I tried, what failed, and what worked.
+   - **Why and growth:** Solving a challenge didn't mean I'd remember how I solved it. Writing helps me explain the cause of a weakness and recommend a fix.
    - **Related sections:** [Writeups That Show Thinking](learning-journal/README.md) and [Professional Pentest Report](pentest-reports/README.md).
 
 4. **Stage 4 — Building Tools and Learning Defense** · *[Date]*
-   - Began writing tools to organize my work and studying defensive monitoring, with a plan to deploy security monitoring in a later phase.
-   - **Why:** Automating repetitive notes saves time, and my documented exercises gave me known activity to compare against the evidence a defender sees.
-   - **What this proves:** I can build useful tools and apply an offensive learning background to defensive security.
+   - Build tools to organize my work and study defensive monitoring.
+   - **Why and growth:** Manual note-taking wasted time and could introduce errors. My notes are now teaching me how defenders can detect and prevent the weaknesses I find.
    - **Related section:** [Tools Written & Tools Used](tools/README.md).
 
 5. **Stage 5 — Certifications and Rankings** · *[Date]*
-   - Structured learning alongside hands-on practice: Google Cybersecurity Professional Certificate (completed), RISE cybersecurity Bachelor of Science (in progress), and CompTIA Security+ and related certifications (planned after the degree).
-   - **Why:** I wanted to build from a broad introduction to deeper formal study, then use that knowledge to prepare for industry certifications.
-   - **What this proves:** I pair practical experience with structured education.
+   - Google Cybersecurity Professional Certificate (completed), RISE cybersecurity Bachelor of Science (in progress), then CompTIA Security+ (a foundational cybersecurity exam) and related certifications (planned after the degree).
+   - **Why and growth:** Hands-on practice can leave gaps in fundamentals. Alongside each practical stage, structured study helps me understand why protections work.
    - **Related section:** [Certifications & Rankings](certifications/README.md).
-
-<!-- Add the next stage here: **Stage 6 — [Title]** · *[Date]*. -->
 
 ## About Me
 
-I learn by practicing, building my own environment, and writing down what happened. Over time, I've expanded that work to include the defensive perspective.
+I want to work in penetration testing or in a security operations center (SOC), a team that monitors systems and responds to attacks.
 
-<!-- TODO: Add your preferred professional contact details and a short personal background. -->
+**Why:** Studying both sides helps me connect a weakness to its prevention, detection, and fix.
 
-> **Why:** I'm interested in both penetration testing and SOC analyst roles because the two sides inform each other: one finds weaknesses, and the other detects and responds to attacks.
+<!-- TODO: Add your preferred professional contact details. -->
 
-## How I Choose What to Publish
+## What I Publish
 
-> **Why:** I prioritize quality over quantity because I'd rather show a few pieces of work that I can explain in depth.
+**Why:** I prefer a few original pieces I can explain in depth to many superficial entries.
 
-- **Original work:** I don't fill this portfolio with copied (forked) repositories that contain no original contributions.
-- **Analysis over screenshots:** Each entry should explain what I did, why I did it, and what I learned. I don't post collections of screenshots without analysis.
-- **Supporting credentials:** Certifications and rankings support the practical work; they don't replace it.
+- **Original work:** No copied GitHub projects without my own contributions.
+- **Analysis:** Every entry explains what I did, why, and what I learned.
+- **Authorization:** I test only systems I own or have explicit permission to test.
+- **No spoilers:** I never post flags (hidden challenge answers). For Hack The Box, I write only about retired challenges, preserving active challenges for other learners.
+- **Privacy:** I remove network addresses, computer names, sign-in details, and personal information to keep public work from exposing real systems.
 
-## Ethics and Scope
+## How This Portfolio Is Written
 
-> **Why:** I want this portfolio itself to demonstrate responsible security practices, so I limit both the systems I test and the details I publish.
+I write in plain language first and put technical detail below. Each action stays linked to its reason and what it taught me.
 
-- I test only systems I own or systems I have explicit authorization to test, and only within the agreed scope.
-- I never post flags, the hidden values used to prove that a training challenge was solved.
-- For Hack The Box, I publish writeups only for retired machines, which are no longer part of the active rotation, to preserve the challenge for other learners.
-- Before publishing, I remove network addresses, computer names, credentials, personal information, and other sensitive details.
-- Everything in this repository is intended for education and professional documentation.
+**Why:** Any reader should be able to follow this portfolio. If a concept can't be fully simplified, I explain as simply as possible what is being done and why it matters.
 
-## Status
+<a id="glossary"></a>
 
-This repository is a starting structure that I'll fill in as I complete and publish new work. Bracketed text marks placeholders, and fictional examples are clearly labeled.
+Supporting notes and future ideas are kept in [Miscellaneous](MISCELLANEOUS.md).
 
-## Glossary
-
-| Term | Meaning |
-| --- | --- |
-| Penetration testing (pentesting) | Authorized testing to find security weaknesses before malicious attackers do. |
-| SOC | Security operations center: a team that monitors systems and responds to security incidents. |
-| SIEM | Security information and event management: software that collects logs and raises security alerts. |
-| SOAR | Security orchestration, automation, and response: software that coordinates and automates incident response. |
-| EDR / XDR | Endpoint detection and response / extended detection and response: software that detects and investigates threats on computers or across several types of systems. |
-| Telemetry | Activity data collected from computers, applications, and networks. |
-| Firewall segmentation | Rules that control which traffic can pass between separate networks. |
+Some pages contain templates and bracketed placeholders for work I haven't published yet.
 
 ## License
 
-[MIT License](LICENSE)
+[MIT License](LICENSE) — others may reuse this work with credit.

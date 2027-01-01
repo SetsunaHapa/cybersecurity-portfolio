@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 # nmap-to-notes.py
-# Parse an existing Nmap XML report (-oX) and print a Markdown summary of
-# open ports and services. This script only reads a file; it does not scan.
-# Nmap is a tool for discovering computers and the network services they offer.
-# Why: I wrote this to turn scan results into consistent notes without copying
-# each port by hand. Reading saved reports keeps documentation separate from testing.
+# Turn a saved Nmap report into readable notes. Glossary: ../GLOSSARY.md
+# Nmap discovers computers and the network services they offer.
+# A port is a numbered connection point; an open port accepts connections.
+#
+# Why: Copying results by hand was slow and error-prone. Consistent notes
+# help me find and review exposed services. This program never scans.
 #
 # Usage:
-#   nmap -sV -oX scan.xml TARGET
+#   nmap -sV -oX scan.xml TARGET   # Check authorized targets; save a report
 #   python3 tools/nmap-to-notes.py scan.xml
 #   python3 tools/nmap-to-notes.py scan.xml -o notes.md
 #   python3 tools/nmap-to-notes.py scan.xml --redact
 #   python3 tools/nmap-to-notes.py - < scan.xml
 #
-# Requires Python 3.9 or later and uses only the standard library.
+# Requires Python 3.9 or later. Uses only built-in Python features to avoid
+# extra installation.
 
-"""Convert Nmap XML output into tidy Markdown notes."""
+"""Convert XML (a structured data format) into Markdown (simple formatted text)."""
 
 import argparse
 import html
@@ -36,9 +38,10 @@ def md(value: str) -> str:
 
 
 def parse_nmap(data: bytes) -> ET.Element:
-    """Parse Nmap XML (Extensible Markup Language) and reject entity declarations."""
-    # Nmap writes a simple DOCTYPE declaration. Entity definitions are not
-    # needed to read scan results, so refuse them instead of expanding them.
+    """Read the saved report and reject unsupported or unsafe content."""
+    # Checked files may contain unusual instructions for inserting text.
+    # Refuse these instructions because reports don't need them and they
+    # can be abused to disrupt processing.
     upper = data.upper()
     if b"\x00" in data or b"<!ENTITY" in upper:
         raise ValueError("unsupported XML encoding or entity declaration")
@@ -52,6 +55,7 @@ def parse_nmap(data: bytes) -> ET.Element:
 
 
 def port_sort_key(port: ET.Element) -> tuple:
+    # Sort by connection number so readers can find entries consistently.
     protocol = port.get("protocol", "")
     try:
         number = int(port.get("portid", "0"))
@@ -61,6 +65,7 @@ def port_sort_key(port: ET.Element) -> tuple:
 
 
 def open_ports(host: ET.Element) -> Iterable[ET.Element]:
+    # Keep only open ports, which are the services worth reviewing first.
     ports = host.find("ports")
     if ports is None:
         return []
@@ -73,6 +78,7 @@ def open_ports(host: ET.Element) -> Iterable[ET.Element]:
 
 
 def describe_service(port: ET.Element, redact: bool) -> tuple:
+    # Software names and versions help identify outdated or vulnerable services.
     service = port.find("service")
     if service is None:
         return ("unknown", "-", "-")
@@ -97,6 +103,7 @@ def render(root: ET.Element, redact: bool = False) -> str:
     lines.append("")
 
     finished = root.find("runstats/finished")
+    # Warn about incomplete reports so missing results aren't mistaken for safety.
     if finished is not None and finished.get("exit") not in (None, "success"):
         lines.extend(["> Warning: Nmap reported that this scan did not finish successfully.", ""])
 
@@ -113,6 +120,7 @@ def render(root: ET.Element, redact: bool = False) -> str:
         hostnames = [h.get("name", "") for h in hostname_elements if h.get("name")]
 
         if redact:
+            # Generic labels protect the identity of computers in shared notes.
             title = f"Host {index}"
         else:
             title = ", ".join(addresses) if addresses else f"Host {index}"
@@ -155,6 +163,7 @@ def render(root: ET.Element, redact: bool = False) -> str:
 
 
 def main(argv: Optional[list] = None) -> int:
+    # Let the user choose input, output, and privacy options without editing code.
     parser = argparse.ArgumentParser(
         description="Convert an Nmap -oX XML report into a Markdown summary of open ports."
     )
@@ -176,16 +185,19 @@ def main(argv: Optional[list] = None) -> int:
         output = render(root, redact=args.redact)
         if args.output:
             destination = Path(args.output)
+            # Preserve the original report so it remains available for review.
             if args.input != "-" and destination.resolve() == Path(args.input).resolve():
                 raise ValueError("output file must be different from the input file")
             destination.write_text(output, encoding="utf-8")
         else:
             sys.stdout.write(output)
     except (OSError, ValueError) as exc:
+        # Report a readable error and signal failure to any calling program.
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     return 0
 
 
+# Run only when this file is started directly, allowing reuse by other programs.
 if __name__ == "__main__":
     sys.exit(main())

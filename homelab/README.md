@@ -1,14 +1,14 @@
 # 2. Homelab Documentation
 
-This is my personal lab for practicing cybersecurity and system administration. I started with offensive security to learn how systems are compromised and am moving into defensive monitoring to learn how to detect that activity.
+This is my personal lab, where I practice setting up and protecting computers. It shows how I moved from solving ready-made challenges to building secure systems myself.
 
-**Why:** I built an isolated environment so I can test and reset intentionally vulnerable systems without putting my home network at risk.
+**Why:** Training platforms limited what I could change. My own isolated lab lets me experiment safely without risking personal devices.
 
-**Learning Timeline:** [Stage 2 — Homelab Build](../README.md#learning-timeline).
+[**Plain-language glossary**](../GLOSSARY.md) · [Stage 2 of my learning timeline](../README.md#learning-timeline)
 
 ## Homelab Infrastructure
 
-> **Why:** I put the travel router at the top because it is the edge device that all traffic passes through before reaching the lab from the internet. The tree follows traffic from the internet through the router to Proxmox and then to its virtual machines and containers.
+**Why:** I put the travel router, the device connecting my network to the internet, at the top because all internet traffic passes through it before reaching the lab.
 
 ```text
 Internet
@@ -31,120 +31,106 @@ Internet
         └── Wazuh (planned)
 ```
 
-The router connects Proxmox to the network, and Proxmox hosts the virtual machines and containers below it. Portainer manages the services shown beneath it; those services run as separate Docker containers on the same Docker host.
+Reading the tree: OpenWrt is free router software; a VPN (virtual private network) provides encrypted remote access; DNS (Domain Name System) translates website names into network addresses; a VM is a virtual machine, or a computer simulated inside another computer. Docker runs applications in separate, self-contained packages called containers.
+
+Proxmox hosts everything below it. Portainer manages the separate Docker containers shown beneath it.
 
 ### Travel Router and Its Services
 
-> **Why:** Running remote access and network-wide filtering on the router places both at the gateway, separate from the Docker host.
+**Why:** Controlling connections at the entrance lets me protect many devices at once. This taught me how to manage security across a network.
 
-- **Travel router** — A travel router running OpenWrt (open-source router firmware); the physical gateway that controls traffic between the internet, my home network, and Proxmox.
-- **WireGuard** — Encrypted virtual private network (VPN) for secure remote access to the lab.
-- **AdGuard Home** — Filters DNS lookups (which translate website names into network addresses), blocking ads and trackers across the network.
+| Component | Purpose and what it teaches me |
+| --- | --- |
+| Travel router running OpenWrt | Controls traffic between the internet, home network, and Proxmox. Its configurable software teaches me how network boundaries work. |
+| WireGuard | Provides encrypted remote access, so I don't have to expose the lab directly online. |
+| AdGuard Home | Blocks ads and trackers for every device, teaching me to reduce unwanted connections across a network. |
 
 ### Proxmox Virtual Machines and Hosts
 
-> **Why:** I run separate systems on one server so each has a specific role and can be maintained or restored independently.
+**Why:** Separate systems limit the damage if one is compromised and let me restore each independently.
 
-- **Proxmox VE** — Sits behind the travel router and runs all virtual machines (VMs) and containers directly on the server, giving me one central platform.
-- **Kali Linux VM** — Dedicated security-testing system for Hack The Box (online security training); includes Metasploit, a security-testing framework, and SecLists, a collection of reference wordlists.
-- **Metasploitable 2 VM — planned lab target** — Intentionally vulnerable system for authorized practice and learning how to fix weaknesses.
-- **OPNsense VM** — Firewall that isolates the lab network from my home network.
-- **Docker host** — Linux container running Docker, which packages each application into its own lightweight container.
-- **Wazuh (planned)** — See the [tools catalog](../tools/README.md#defensive-tools).
+| Component | Purpose and what it teaches me |
+| --- | --- |
+| Proxmox VE | Runs all virtual machines and containers on one physical server, teaching me to build and restore systems. |
+| Kali Linux VM | Dedicated system for Hack The Box, an online security training platform. Its Metasploit security-testing framework and SecLists reference wordlists help me move from guided exercises to independent testing. |
+| Metasploitable 2 VM — **planned** | Intentionally vulnerable target where I can practice finding weaknesses and checking fixes. |
+| OPNsense VM | Firewall (software controlling network traffic) that separates the lab from my home network, teaching me to allow only necessary connections. |
+| Docker host | A system running Linux (a free operating system) and Docker, so I can keep each application separate and learn to maintain several services. |
+| [Wazuh](../tools/README.md#defensive-tools) — **planned** | Planned next step in defensive monitoring. |
 
 ### Docker Containers Managed with Portainer
 
-> **Why:** I use one web interface to manage several connected services, which gives me system-administration practice. The media containers store data on a separate network-attached storage (NAS) device to keep media off the server's own storage.
+**Why:** Managing connected applications gives me practice operating the kind of services that security teams protect. Media files live on a separate NAS (network-attached storage, a shared storage device), which saves space on the main server.
 
-| Container | Why / utility |
+| Container | Purpose and what it teaches me |
 | --- | --- |
-| Portainer | Web interface for managing the Docker containers from one place. |
-| Jellyfin — media | Streams my media library without relying on a cloud service. |
-| Radarr — media | Organizes and automates my movie library. |
-| Sonarr — media | Tracks and automates my TV series library. |
-| Prowlarr — media | Manages searchable media sources and supplies them to Radarr and Sonarr. |
-| qBittorrent — media | Downloads media for the library. |
-| Watchtower — maintenance | Automatically updates Docker containers to keep services patched. |
+| Portainer | Web interface that simplifies managing containers and noticing misconfigured services. |
+| Jellyfin | Streams my own media without a cloud provider, teaching me to host and secure an application for other devices. |
+| Radarr | Organizes and automates my movie library, reducing repetitive manual work. |
+| Sonarr | Tracks and automates my TV library, teaching me to connect automated applications. |
+| Prowlarr | Connects searchable media sources to Radarr and Sonarr, teaching me how services share information. |
+| qBittorrent | Downloads media; handling files from outside sources teaches me to manage downloaded content carefully. |
+| Watchtower | Updates containers automatically, reducing the time known security flaws remain unpatched. |
 
-The media containers are not security tools; I include them to show broader Linux, container, networking, and storage administration skills.
+The media applications aren't security tools. Running them taught me Linux administration, application management, networking, and shared storage.
 
 ## Network Separation
 
-> **Why:** I separate networks so a compromised or misconfigured lab system can't easily reach my personal devices.
+My goal is to keep a compromised lab system from reaching personal devices. Listing and checking these rules teaches me to verify protections instead of assuming they work.
 
-- **Travel router** — Provides the first layer of control at the network edge before traffic reaches Proxmox.
-- **OPNsense VM** — Adds a second layer inside Proxmox, separating the virtual lab network from the home network; see the firewall rules below.
+**Why:** I block lab connections to the home network by default, then allow only what's needed.
 
-## Firewall Rules Between Networks
-
-> **Why:** I block connections from the lab to the home network by default and allow only necessary access.
-
-| Connection | Rule |
+| Connection | Rule and reason |
 | --- | --- |
-| Lab to home network | Block connections initiated from the lab. |
-| Home network to lab | Allow only the access needed for administration. |
-| Proxmox administration | Restrict to trusted administrative access. |
-| Monitoring | Allow only the traffic required to send security data. |
-| Internet access | Allow updates and authorized training platforms without access to the home network. |
+| Lab to home network | Block connections started by the lab to protect personal devices. |
+| Home network to lab | Allow only administration, limiting ways into the lab. |
+| Proxmox administration | Restrict to trusted access, because Proxmox controls every virtual system. |
+| Monitoring | Allow only security activity data, preventing monitoring from becoming a path between networks. |
+| Internet access | Allow updates and authorized training without exposing the home network. |
+
+The travel router controls traffic at the network entrance. OPNsense adds a second layer inside Proxmox, so protection doesn't depend on one device.
 
 ## Personal Security Posture
 
-This section describes how I protect my own network and devices. It uses virtual local area networks (VLANs), which divide one physical network into separate logical networks.
+I apply the same isolation principles to my own devices, especially the computer holding my most sensitive information. I use VLANs (virtual local area networks), which divide one physical network into separate logical networks.
 
-**Overall rationale:** My phone routinely connects to open or public Wi-Fi and to work Wi-Fi networks. Because it regularly joins networks I don't fully control, it must never bridge into or expose my home network. I keep the home segment as locked down as possible.
+**Why:** My phone regularly joins public and work Wi-Fi, which I don't fully control. It must never provide a path into my home network, so I keep that network as restricted as possible.
 
 ### Home Network Layout
 
 ```text
 Internet
 └── Travel router running OpenWrt
-    └── Network switch
-        ├── Proxmox host (virtual machines and containers)
-        ├── Desktop (dedicated, most protected network segment)
-        └── NAS (network-attached storage)
+    └── Network switch (connects wired devices)
+        ├── Proxmox host (virtual computers and applications)
+        ├── Desktop (most protected network segment)
+        └── NAS (shared storage)
 ```
 
-> **Why:** A single router and switch connect my main devices while still letting me apply different access rules to each part of the network.
+**Why:** Sharing one router and switch keeps the setup simple, while separate network segments limit access between devices.
 
-### Current Protection and Desktop Security
+### Protection Measures
 
-| Measure | Status | Why |
+| Measure | Status | Purpose and learning |
 | --- | --- | --- |
-| Dedicated VLAN for my desktop, the most protected device on the network | In place | The desktop is my primary workstation and has the most sensitive access, so I isolate it from other devices while still allowing the connections it needs. |
-| Norton antivirus on the desktop | Current | Provides protection on the device itself if a threat gets past network isolation. |
-| Migration to Bitdefender for endpoint detection and response (EDR), software that detects suspicious activity on a computer and helps investigate and contain it | Planned | Adds stronger detection and response capabilities to the device that needs the most protection. |
+| Desktop on its own VLAN, with only the access it needs | In place | Protects my primary workstation, which has the most sensitive access. |
+| Norton antivirus on the desktop | Current | Detects malicious software on the device itself if network protections miss it. |
+| Migration to Bitdefender for EDR (endpoint detection and response: software that detects and helps contain threats on a computer) | Planned | Adds better detection and response, extending my protection beyond basic antivirus. |
+| Managed switch, which assigns wired connections to separate VLANs | Planned | Extends isolation to more physical devices. |
+| Guest Wi-Fi on a fully isolated network | Planned | Prevents visitors' devices from reaching trusted systems. |
+| Separate network for IoT (Internet of Things) devices and Home Assistant smart-home automation | Planned | Contains the damage if a connected home device is compromised. |
 
-### Planned Network Improvements
+## Operating Practices and Change History
 
-| Improvement | Why |
+These habits make experiments repeatable and teach me to operate systems responsibly.
+
+| Practice | Reason |
 | --- | --- |
-| Managed switch with per-port VLANs | Lets me assign physical switch connections to separate network segments, extending isolation to more wired devices. |
-| Wireless access point with guest Wi-Fi on its own isolated network segment | Keeps untrusted guest and wireless traffic off the secured home network. |
-
-### Network Segmentation Goals
-
-| Segment | Intended access |
-| --- | --- |
-| Desktop | Isolated, with only the access it needs. |
-| Internet of Things (IoT), including Home Assistant smart-home automation — planned | Its own separate network segment. |
-| Guest Wi-Fi — planned | Fully isolated from the home network. |
-
-> **Why:** I limit the blast radius, meaning the number of systems affected if one device is compromised. If a smart-home device or a visitor's device is compromised, it shouldn't be able to reach my trusted systems.
-
-## Operating Practices
-
-> **Why:** These habits make experiments repeatable and limit damage if something goes wrong.
-
-- Take snapshots before major changes and reset training systems afterward.
-- Apply updates, limit unnecessary services, and recheck firewall rules after network changes.
-- Use separate credentials for lab systems and personal accounts.
-
-## Change History
-
-> **Why:** Recording changes and recovery steps lets me troubleshoot and undo mistakes.
-
-Detailed changes are recorded in my private **Homelab Revision Log**, including the previous state, the change, verification, and recovery steps. The log stays private because it contains internal details.
+| Save snapshots (restorable copies of a virtual computer's state) before changes; reset training systems afterward | Recover quickly and remove leftover temporary data. |
+| Apply updates, run only needed services, and recheck firewall rules after network changes | Reduce exposed weaknesses and catch accidental access. |
+| Use separate lab and personal sign-in details | Prevent a compromised lab account from exposing personal accounts. |
+| Record changes, checks, and recovery steps in my private **Homelab Revision Log** | Troubleshoot and undo mistakes without publishing internal details. |
 
 ---
 
-[Previous: 1. Professional Pentest Report](../pentest-reports/README.md) · [Back to Home](../README.md) · [Next: 3. Writeups That Show Thinking](../learning-journal/README.md)
+[Previous: 1. Professional Pentest Report](../pentest-reports/README.md) · [Back to Home](../README.md) · [Glossary](../GLOSSARY.md) · [Next: 3. Writeups That Show Thinking](../learning-journal/README.md)

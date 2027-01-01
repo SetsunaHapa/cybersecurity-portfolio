@@ -1,4 +1,8 @@
-# VPN profiles, certificates, and private keys
+# This file tells Git (the tool tracking project changes) which files not to publish.
+# Why: Prevent accidental exposure of private data and keep temporary files out.
+# Glossary: GLOSSARY.md
+
+# Remote-access settings, certificates, and private keys: protect access to systems
 *.ovpn
 *.pem
 *.key
@@ -8,7 +12,7 @@
 id_rsa*
 id_ed25519*
 
-# Flags and captured data
+# Challenge answers and captured data: avoid spoilers and exposing collected information
 flags/
 flags*
 *flag*.txt
@@ -22,7 +26,7 @@ pcap/
 *.pcap
 *.pcapng
 
-# Credentials and environment secrets
+# Passwords and other private settings: prevent unauthorized access
 creds/
 creds*
 credentials/
@@ -35,7 +39,7 @@ secrets*
 *.env
 .netrc
 
-# Raw scan results and local scratch work
+# Raw scan results and local drafts: keep identifying details private
 scans/
 *.nmap
 *.gnmap
@@ -43,7 +47,7 @@ scans/
 private/
 local/
 
-# Python
+# Temporary Python files: can be recreated and don't need publishing
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -56,7 +60,7 @@ env/
 build/
 dist/
 
-# Editors and operating systems
+# Personal editor and system files: unrelated to the portfolio
 .DS_Store
 Thumbs.db
 .idea/
