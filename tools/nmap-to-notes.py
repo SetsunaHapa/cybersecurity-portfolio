@@ -2,6 +2,9 @@
 # nmap-to-notes.py
 # Parse an existing Nmap XML report (-oX) and print a Markdown summary of
 # open ports and services. This script only reads a file; it does not scan.
+# Nmap is a tool for discovering computers and the network services they offer.
+# Why: I wrote this to turn scan results into consistent notes without copying
+# each port by hand. Reading saved reports keeps documentation separate from testing.
 #
 # Usage:
 #   nmap -sV -oX scan.xml TARGET
@@ -24,6 +27,7 @@ from typing import Iterable, Optional
 
 def md(value: str) -> str:
     """Escape untrusted text for use in a Markdown table or heading."""
+    # Scanned services can return arbitrary text; escaping keeps it from changing the document layout.
     value = " ".join(value.split())
     value = html.escape(value, quote=False)
     for char in ("\\", "`", "*", "_", "[", "]", "|", "#"):
@@ -32,7 +36,7 @@ def md(value: str) -> str:
 
 
 def parse_nmap(data: bytes) -> ET.Element:
-    """Parse Nmap XML and reject declarations that could define entities."""
+    """Parse Nmap XML (Extensible Markup Language) and reject entity declarations."""
     # Nmap writes a simple DOCTYPE declaration. Entity definitions are not
     # needed to read scan results, so refuse them instead of expanding them.
     upper = data.upper()

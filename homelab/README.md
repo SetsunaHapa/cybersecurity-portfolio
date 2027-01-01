@@ -1,20 +1,24 @@
 # 2. Homelab Documentation
 
-As I began practicing penetration testing, I needed a safe environment where I could build, test, and reset systems whenever I wanted. This section demonstrates the engineering behind my Proxmox homelab: a Kali Linux VM, a dedicated lab network, and firewall segmentation that protects my home network. The same infrastructure later became the foundation for [defensive monitoring with Wazuh](../tools/wazuh-defensive-monitoring.md).
+As I began practicing penetration testing, I needed a safe environment where I could build, test, and reset systems whenever I wanted. This section demonstrates the design of my homelab (a personal practice environment). It runs on Proxmox, software that hosts multiple virtual computers, and includes a Kali Linux virtual machine (VM), a dedicated lab network, and firewall rules that protect my home network. The same infrastructure later became the foundation for [defensive monitoring with Wazuh](../tools/wazuh-defensive-monitoring.md).
 
 **Learning Timeline:** [Stage 2 — Homelab Build](../README.md#learning-timeline).
 
-All details here are intentionally architectural. Network addresses, hostnames, credentials, and implementation-specific configuration are not published.
+**Why this design:** I chose separate networks because security practice involves intentionally vulnerable systems, and a mistake in the lab shouldn't affect my personal devices. I publish only the overall design to avoid exposing details that could make my own network easier to attack.
 
 ## How the Lab Was Built
+
+> **Why:** I set up isolation before starting security practice, so testing would happen inside existing safety boundaries rather than relying on me to remember them.
 
 1. **Virtualization:** I used Proxmox VE to host multiple virtual machines on one system, making it possible to create and restore environments without dedicated hardware for each one.
 2. **Isolation:** I created a separate virtual network for lab systems so experimental traffic would stay away from my personal devices.
 3. **Testing workstation:** I set up a Kali Linux VM as the environment for authorized assessments and training platforms.
-4. **Segmentation:** I applied firewall rules to restrict traffic between the lab and the home network.
+4. **Segmentation:** I applied firewall rules to restrict traffic between the lab and the home network, rather than trusting the virtual networks alone.
 5. **Documentation and expansion:** I recorded changes privately, documented exercises in my [learning journal](../learning-journal/README.md), and extended the lab to support security monitoring.
 
 ## Architecture
+
+> **Why:** I use a diagram so a reader can see the boundary between personal devices and the lab at a glance.
 
 <!-- Diagram placeholder: replace or expand this diagram to reflect published architectural changes. -->
 
@@ -51,25 +55,29 @@ All details here are intentionally architectural. Network addresses, hostnames, 
                                           +--------------------------------+
 ```
 
-This logical diagram is a placeholder and can be refined as the lab evolves. See the [Wazuh documentation](../tools/wazuh-defensive-monitoring.md) for details of the monitoring design.
+This simplified diagram shows the logical design and can be refined as the lab evolves. See the [Wazuh documentation](../tools/wazuh-defensive-monitoring.md) for details of the monitoring design.
 
 ## Components
 
-| Component | Role |
-| --- | --- |
-| Proxmox host | Runs the Proxmox VE hypervisor and hosts the lab's virtual machines, virtual bridges, and firewall controls. |
-| Isolated lab network | A dedicated virtual network segment for security practice, separate from the home network. |
-| Kali Linux VM | The workstation used for authorized assessments and training exercises on systems within scope. |
-| Lab target systems | Training systems and services used to study misconfigurations, detection, and remediation. |
-| [Wazuh SIEM/XDR](../tools/wazuh-defensive-monitoring.md) | Collects security events from monitored hosts and presents alerts and dashboards for investigation. |
+> **Why:** I separated responsibilities so each component has a clear purpose and a limited amount of access.
 
-## Firewall Segmentation
+| Component | Role | Why I chose it |
+| --- | --- | --- |
+| Proxmox host | Runs the Proxmox VE hypervisor (software that creates virtual machines) and hosts the lab's virtual machines, virtual networks, and firewall controls. | I can run several systems on one machine and restore saved states after an experiment. |
+| Isolated lab network | A dedicated virtual network for security practice, separate from the home network. | Keeping practice traffic separate reduces the risk to personal devices. |
+| Kali Linux VM | The workstation used for authorized assessments and training exercises. | Kali comes with many security tools, so I can spend more time learning assessment skills. |
+| Lab target systems | Training systems and services used to study misconfigurations, detection, and remediation. | Systems I control let me study both a weakness and the fix for it. |
+| [Wazuh monitoring](../tools/wazuh-defensive-monitoring.md) | Collects security events and presents alerts and dashboards for investigation. | A central view lets me compare what happened during an exercise with what a defender recorded. |
+
+## Firewall Rules Between Networks
+
+> **Why:** I block lab-to-home traffic by default and allow only specific exceptions, because it's safer to approve necessary connections than to try to predict every dangerous one.
 
 Firewall rules separate the isolated lab segment from the home network. The intended security boundaries are:
 
 - **Lab to home network:** Block connections initiated from the lab toward personal devices and home services.
 - **Home network to lab:** Allow only the administrative access needed to manage the environment.
-- **Proxmox management:** Restrict hypervisor management to trusted administrative paths. Lab workloads should not have administrative access to the host.
+- **Proxmox management:** Restrict administration of the Proxmox host to trusted administrative paths. Lab workloads should not have administrative access to the host.
 - **Monitoring:** Permit only the specific traffic required for security telemetry, so monitoring does not create a general route between segments.
 - **Outbound access:** Allow the lab to reach the internet for updates and authorized training platforms without granting access to the home network.
 - **Within the lab:** Keep assessment activity limited to the systems included in the current exercise.
@@ -77,6 +85,8 @@ Firewall rules separate the isolated lab segment from the home network. The inte
 These boundaries are reviewed by checking that permitted connections work and that prohibited connections are blocked. Publishing detailed firewall rules would reveal unnecessary information about the environment, so only the design principles are documented here.
 
 ## Operating Practices
+
+> **Why:** I follow these practices to keep experiments repeatable and to limit the damage if a lab system is compromised.
 
 - Take snapshots before significant changes or exercises so systems can be restored.
 - Apply updates to the hypervisor and virtual machines, and limit services to those that are needed.
@@ -86,9 +96,13 @@ These boundaries are reviewed by checking that permitted connections work and th
 
 ## Change History
 
+> **Why:** I record both the change and how to undo it, so I can diagnose problems and recover without relying on memory.
+
 The detailed change history is maintained in my private **Homelab Revision Log**. Each revision records the issue, the previous state, the changes made, the reason for the change, verification results, and steps to revert. The log and its links are kept private because they contain implementation details.
 
 ## Future Plans
+
+> **Why:** I'll share later improvements only after completing them, so this page stays an accurate record of my work.
 
 I plan to expand this section with sanitized summaries of completed improvements, such as additional monitoring coverage and lessons learned from reviewing security alerts.
 
