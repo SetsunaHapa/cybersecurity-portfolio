@@ -80,6 +80,14 @@ python3 tools/nmap-to-notes.py scan.xml --redact -o notes.md
 | --- | --- | --- | --- |
 | Grok | AI Literacy (AI assistant) | Developing. Using Grok for research, learning, scripting and tool help, homelab management, and automating repetitive tasks, while verifying its output. | I use Grok across my security workflow to learn faster and reduce repetitive work, and I treat its answers as suggestions to verify rather than trust blindly. |
 
+### Networking
+
+> **Why:** I want to manage my homelab remotely without exposing its services directly to the internet.
+
+| Tool | Category | Familiarity | Why I chose it |
+| --- | --- | --- | --- |
+| Tailscale | Networking (mesh virtual private network / zero-trust remote access) | Developing. Using Tailscale to connect securely to my homelab. | I use Tailscale, a private encrypted network that connects my devices directly using WireGuard, to access the homelab only from authorized devices without opening network ports to the internet, applying zero-trust principles (verifying every connection before granting access). |
+
 ### Updating the Catalog
 
 > **Why:** Updating familiarity over time keeps the catalog honest and links each tool to evidence of how I used it.
